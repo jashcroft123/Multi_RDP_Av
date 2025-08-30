@@ -1,0 +1,25 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:Logging.UI"
+             x:DataType="vm:ExceptionViewerViewModel"
+             x:Class="Logging.UI.ExceptionViewer">
+    <StackPanel>
+        <TextBlock Text="Exceptions: "></TextBlock>
+        <TextBlock Text="{Binding LatestException.Message}"/>
+        
+        <Border BorderBrush="Gray" BorderThickness="1" Padding="4">
+            <ItemsControl ItemsSource="{Binding Exceptions}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Margin="2">
+                            <TextBlock Text="{Binding DateTimeCreated}" Foreground="Red" FontWeight="Bold"/>
+                            <TextBlock Text="{Binding Exception.Message}" Foreground="Red" FontWeight="Bold"/>
+                            <TextBlock Text="{Binding Exception.StackTrace}" FontSize="11" TextWrapping="Wrap" 
+                                       Foreground="Gray" Margin="8,0,0,8"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </Border>
+    </StackPanel>
+</UserControl>
