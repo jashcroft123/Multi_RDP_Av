@@ -1,0 +1,20 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:MultiRDP.ViewModels"
+             mc:Ignorable="d"
+             x:Class="MultiRDP.Views.ShellView"
+             x:DataType="vm:ShellViewModel">
+
+    <Grid Margin="10" RowDefinitions="Auto,*,Auto" ColumnDefinitions="*">
+        <!-- Header -->
+        <ContentControl Grid.Row="0" Content="{Binding HeaderVM}" />
+
+        <!-- Main content -->
+        <ContentControl Grid.Row="1" Content="{Binding MainVM}" Margin="0,0,0,10" />
+
+        <!-- Footer -->
+        <ContentControl Grid.Row="2" Content="{Binding FooterVM}" Margin="0,0,0,10" />
+    </Grid>
+</UserControl>

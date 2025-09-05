@@ -1,30 +1,33 @@
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Platform;
 using MultiRDP.ViewModels;
 using Monitor = MultiRDP.Models.Monitor;
 
-namespace MultiRDP.Services;
-
-public class ScreenService : IScreenService
+namespace MultiRDP.Services
 {
-    private readonly Window _window;
-
-    public ScreenService(Window window)
+    public class ScreenService : IScreenService
     {
-        _window = window;
-    }
+        public ScreenService()
+        {
+        }
 
-    public event EventHandler? MonitorEnumerationChanged;
+        public event EventHandler? MonitorEnumerationChanged;
 
-    public IEnumerable<MonitorViewModel> GetMonitors()
-    {
-        return _window.Screens.All
-            .Where(s => !string.IsNullOrEmpty(s.DisplayName)) // filter out null/empty
-            .Select(s => new MonitorViewModel(
-                new Monitor(
-                    s.DisplayName!,
-                    new Size(s.WorkingArea.Width, s.WorkingArea.Height)
-                )
-            ));
+        public MonitorsViewModel GetMonitors()
+        {
+            // Get the screens from the application lifetime
+            var screens = (Application.Current.ApplicationLifetime as IClassicDesktopStyleApplicationLifetime)
+                ?.MainWindow?.Screens.All ?? Array.Empty<Screen>();
+
+            return new MonitorsViewModel(
+                screens
+                    .Where(s => !string.IsNullOrEmpty(s.DisplayName))
+                    .Select(s => new MonitorViewModel(
+                        new Monitor(s.DisplayName!, s.WorkingArea)
+                    ))
+            );
+        }
     }
 }

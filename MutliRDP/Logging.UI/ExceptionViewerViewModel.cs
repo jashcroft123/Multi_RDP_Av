@@ -1,40 +1,43 @@
+using CommunityToolkit.Mvvm.ComponentModel;
+using CommunityToolkit.Mvvm.Input;
 using CommunityToolkit.Mvvm.Messaging;
+using Infrastructure.DataStructures;
 
 namespace Logging.UI;
 
-using CommunityToolkit.Mvvm.ComponentModel;
-using CommunityToolkit.Mvvm.Input;
-using System.Collections.ObjectModel;
-using Serilog;
-
 public partial class ExceptionViewerViewModel : ObservableObject
 {
-    [ObservableProperty]
-    private Exception _latestException = null!;
-    
-    public ObservableCircularBuffer<ExceptionLog> Exceptions { get; } = new(2);
-    
+    [ObservableProperty] private Exception _latestException = null!;
+
+    public event EventHandler<int> UnseenChanged;
+
+    private int _unseenCount
+    {
+        get { return _count;}
+        set
+        {
+            UnseenChanged?.Invoke(this, value);
+            _count = value;
+        }
+    }
+    private int _count;
+
+    public ObservableCircularBuffer<ExceptionLog> Exceptions { get; } = new(500);
+
     public ExceptionViewerViewModel()
     {
-        StrongReferenceMessenger.Default.Register<ExceptionMessage>(this, (r, message) =>
+        WeakReferenceMessenger.Default.Register<ExceptionMessage>(this, (r, message) =>
         {
-            Exceptions.Add(new(message.Value));
-            LatestException= message.Value;
+            Exceptions.Add(new ExceptionLog(message.Value));
+            LatestException = message.Value;
+            _unseenCount++;
         });
     }
-    
+
     [RelayCommand]
-    private void SimulateException()
+    public void AcknowledgeUnseen()
     {
-        try
-        {
-            throw new Exception("Simulated exception");
-        }
-        catch (Exception ex)
-        { 
-            Log.Error(ex, "Unhandled exception");
-            Exceptions.Add(new(ex));
-        // new ExceptionLog
-        }
+        _unseenCount = 0;
+        Exceptions.Clear();
     }
 }

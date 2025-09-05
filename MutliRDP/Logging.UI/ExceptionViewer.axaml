@@ -3,23 +3,23 @@
              xmlns:vm="clr-namespace:Logging.UI"
              x:DataType="vm:ExceptionViewerViewModel"
              x:Class="Logging.UI.ExceptionViewer">
+
     <StackPanel>
-        <TextBlock Text="Exceptions: "></TextBlock>
-        <TextBlock Text="{Binding LatestException.Message}"/>
+        <Button Content="Clear" HorizontalAlignment="Right" Command="{Binding AcknowledgeUnseenCommand}" />
         
-        <Border BorderBrush="Gray" BorderThickness="1" Padding="4">
+        <ScrollViewer Height="300" VerticalScrollBarVisibility="Auto">
             <ItemsControl ItemsSource="{Binding Exceptions}">
                 <ItemsControl.ItemTemplate>
                     <DataTemplate>
                         <StackPanel Margin="2">
-                            <TextBlock Text="{Binding DateTimeCreated}" Foreground="Red" FontWeight="Bold"/>
-                            <TextBlock Text="{Binding Exception.Message}" Foreground="Red" FontWeight="Bold"/>
-                            <TextBlock Text="{Binding Exception.StackTrace}" FontSize="11" TextWrapping="Wrap" 
-                                       Foreground="Gray" Margin="8,0,0,8"/>
+                            <TextBlock Text="{Binding DateTimeCreated}" Foreground="Red" FontWeight="Bold" />
+                            <TextBlock Text="{Binding Exception.Message}" Foreground="Red" FontWeight="Bold" />
+                            <TextBlock Text="{Binding Exception.StackTrace}" FontSize="11" TextWrapping="Wrap"
+                                       Foreground="Gray" Margin="8,0,0,8" />
                         </StackPanel>
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
-        </Border>
+        </ScrollViewer>
     </StackPanel>
 </UserControl>

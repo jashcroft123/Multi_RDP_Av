@@ -1,12 +1,13 @@
 using Avalonia.Controls;
 using Logging.UI;
 
-namespace MultiRDP.Views;
-
-public partial class MainWindow : Window
+namespace MultiRDP.Views
 {
-    public MainWindow()
+    public partial class MainWindow : Window
     {
-        InitializeComponent();
+        public MainWindow()
+        {
+            InitializeComponent();
+        }
     }
 }

@@ -10,7 +10,7 @@ public class MessengeSink : ILogEventSink
     {
         if (logEvent.Exception != null)
         {
-            StrongReferenceMessenger.Default.Send(new ExceptionMessage(logEvent.Exception));
+            WeakReferenceMessenger.Default.Send(new ExceptionMessage(logEvent.Exception));
         }
     }
 }

@@ -1,0 +1,22 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="clr-namespace:MultiRDP.ViewModels"
+             xmlns:log="clr-namespace:Logging.UI;assembly=Logging.UI"
+             x:Class="MultiRDP.Views.HeaderView"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="50"
+             xmlns:materialIcons="clr-namespace:Material.Icons.Avalonia;assembly=Material.Icons.Avalonia"
+             x:DataType="vm:HeaderViewModel">
+
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" IsVisible="{Binding UnseenCount}" >
+        <TextBlock Text="{Binding UnseenCount}"/>
+        <Button Classes="Flat" Content="{materialIcons:MaterialIconExt Kind=AlertBox}" Width="48" Height="48" >
+            <Button.Flyout>
+                <Flyout Placement="BottomEdgeAlignedRight">
+                    <log:ExceptionViewer MaxWidth="200" DataContext="{Binding ExceptionViewerViewModel}" />
+                </Flyout>
+            </Button.Flyout>
+        </Button>
+    </StackPanel>
+</UserControl>

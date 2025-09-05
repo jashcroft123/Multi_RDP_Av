@@ -20,8 +20,13 @@
             <IncludeAssets Condition="'$(Configuration)' != 'Debug'">None</IncludeAssets>
             <PrivateAssets Condition="'$(Configuration)' != 'Debug'">All</PrivateAssets>
         </PackageReference>
+        <PackageReference Include="CommunityToolkit.Diagnostics" />
         <PackageReference Include="CommunityToolkit.Mvvm"/>
+        <PackageReference Include="Material.Avalonia" />
+        <PackageReference Include="Material.Icons.Avalonia" />
+        <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
         <PackageReference Include="Serilog" />
+        <PackageReference Include="Serilog.Sinks.File" />
     </ItemGroup>
 
     <ItemGroup>
@@ -34,8 +39,16 @@
     </ItemGroup>
 
     <ItemGroup>
-      <Compile Update="Views\Shell.axaml.cs">
+      <Compile Update="Views\ShellView.axaml.cs">
         <DependentUpon>Shell.axaml</DependentUpon>
+        <SubType>Code</SubType>
+      </Compile>
+      <Compile Update="Views\FooterView.axaml.cs">
+        <DependentUpon>FooterView.axaml</DependentUpon>
+        <SubType>Code</SubType>
+      </Compile>
+      <Compile Update="Views\HeaderView.axaml.cs">
+        <DependentUpon>Header.axaml</DependentUpon>
         <SubType>Code</SubType>
       </Compile>
     </ItemGroup>

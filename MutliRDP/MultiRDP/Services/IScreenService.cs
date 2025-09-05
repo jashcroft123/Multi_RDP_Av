@@ -1,10 +1,11 @@
 using MultiRDP.ViewModels;
 
-namespace MultiRDP.Services;
-
-public interface IScreenService
+namespace MultiRDP.Services
 {
-    event EventHandler MonitorEnumerationChanged;
+    public interface IScreenService
+    {
+        event EventHandler MonitorEnumerationChanged;
     
-    IEnumerable<MonitorViewModel> GetMonitors();
+        MonitorsViewModel GetMonitors();
+    }
 }

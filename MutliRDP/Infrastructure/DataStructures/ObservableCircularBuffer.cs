@@ -1,6 +1,6 @@
 using System.Collections.ObjectModel;
 
-namespace Logging.UI;
+namespace Infrastructure.DataStructures;
 
 public class ObservableCircularBuffer<T> : ObservableCollection<T>
 {
